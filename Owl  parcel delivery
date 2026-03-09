@@ -1,0 +1,51 @@
+use anchor_lang::prelude::*;
+declare_id!("2EYUpR2V2UQjXaGZ2DzV8PZdUPbVECaqFeP6FLDsKY4W");
+#pub mod solicitud_de_pedido
+use super::*;
+//Create: Crear un nuevo pedido
+pub fn solicitar_viaje(
+    ctx:context<SolicitarPedido>,
+    destino:string,
+    precio:u64
+    duracion:u8,
+) -> Result<()>{
+    let paquete = &mut ctx.accounts.paquete;
+    paquete.autor=*ctx.accounts.autor.key;
+    paquete.destino=destino;
+    paquete.precio=precio;
+    paquete.duracion=duracion de viaje;
+    ok(())
+}
+//  UPDATE: Modificar precio o destino
+pub fn actualizar_paquete(ctx:context<ActualizarPaquete>,nuevo_precio:u64) -> Result<()> {
+    let paquete = &mut ctx.accounts.paquete;
+    paquete.precio = nuevo_precio;
+    ok(())
+}
+// DELETE: Cerrar la cuenta y recuperar loos SOL (Rent)
+pub fn Borrar_paquete(_ctx:Account<Context<BorrarPaquete>) -> Result<()> {
+    ok(())
+}
+
+#[derive(Accounts)]
+#[instruction(destino:String)]
+pub struct SolicitarPaquete<'info>{
+    // Espacio:8(discriminador) + 32 (pubkey)
+    + (4 + destino.len()) + 8 (u64 ) + 1 (u8)
+    #[account(init,payer = autor
+    space = 8 + 32 + 4 + 50 + 8 + 1)]
+    pub paquete:Account<'info,Viaje>,
+    #[account(mut)
+    pub autor: Signer<'info>,
+    pub system_program: Program<'info,System>,
+    ]
+}
+&[derive(Accounts)]
+pub struct ActualizarPaquete<'info>{
+    #[account(mut,has_one = autor)]
+    pub paquete:Account<'info,Paquete>,
+    pub autor:Signer<'info>,
+}
+#[account]
+pub struct Paquete {
+}
